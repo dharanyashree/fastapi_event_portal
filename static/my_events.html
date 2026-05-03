@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Events</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>🎓 My Registered Events</h1>
+
+<div id="myEvents"></div>
+
+<br>
+<a href="/student">⬅ Back to Student Portal</a>
+
+<script>
+async function loadMyEvents() {
+    try {
+        const res = await fetch("/my-events");
+        const data = await res.json();
+
+        const div = document.getElementById("myEvents");
+        div.innerHTML = "";
+
+        // If not logged in
+        if (data.error) {
+            div.innerHTML = "<p>Please login first</p>";
+            return;
+        }
+
+        // If no events
+        if (data.length === 0) {
+            div.innerHTML = "<p>No registered events yet</p>";
+            return;
+        }
+
+        // Display events
+        data.forEach(e => {
+            div.innerHTML += `
+                <div class="card">
+                    <h3>${e.title}</h3>
+                    <p>${e.description}</p>
+                    <small>${e.date}</small>
+                </div>
+            `;
+        });
+
+    } catch (err) {
+        console.error("Error loading my events:", err);
+        document.getElementById("myEvents").innerHTML = "<p>Server error</p>";
+    }
+}
+
+// Load on page start
+loadMyEvents();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>👨‍💼 Admin Dashboard</h1>
+<h2>📊 Registrations</h2>
+<div id="stats"></div>
+
+<!-- ADD EVENT FORM -->
+<div class="container">
+    <h2>Add New Event</h2>
+
+    <form method="post" action="/events">
+        <input name="title" placeholder="Event Title" required>
+        <input name="description" placeholder="Description" required>
+        <input name="date" type="date" required>
+        <button type="submit">Add Event</button>
+    </form>
+</div>
+
+<hr>
+
+<!-- EVENT LIST -->
+<h2>📅 All Events</h2>
+
+<div id="events"></div>
+
+<hr>
+
+<!-- NAVIGATION -->
+<div>
+    <a href="/student">Go to Student Page</a> |
+    <a href="/">Logout</a>
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>

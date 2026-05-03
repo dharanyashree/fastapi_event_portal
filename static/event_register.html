@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register Event</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h1>📋 Register for Event</h1>
+<h2 id="eventTitle"></h2>
+
+<form method="post" action="/submit-registration">
+    <input type="hidden" name="event_id" id="event_id">
+
+    <input name="name" placeholder="Your Name" required>
+    <input name="email" placeholder="Email" required>
+
+    <button type="submit">Submit Registration</button>
+</form>
+
+<script>
+const url = window.location.pathname;
+const id = url.split("/").pop();
+
+document.getElementById("event_id").value = id;
+
+// fetch event name
+fetch(`/event/${id}`)
+.then(res => res.json())
+.then(data => {
+    document.getElementById("eventTitle").innerText = data.title;
+});
+</script>
+
+</body>
+</html>
