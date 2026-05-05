@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>📊 Admin Dashboard</h1>
+
+<div class="container">
+    <h2>Total Events: <span id="events">0</span></h2>
+    <h2>Total Users: <span id="users">0</span></h2>
+    <h2>Total Registrations: <span id="regs">0</span></h2>
+</div>
+
+<a href="/static/index.html">⬅ Back</a>
+
+<script>
+async function loadStats() {
+    const res = await fetch("http://127.0.0.1:8000/admin/stats", {
+        credentials: "include"
+    });
+
+    if (res.status === 403) {
+        alert("❌ Not Admin");
+        return;
+    }
+
+    const data = await res.json();
+
+    document.getElementById("events").innerText = data.events;
+    document.getElementById("users").innerText = data.users;
+    document.getElementById("regs").innerText = data.registrations;
+}
+
+loadStats();
+</script>
+
+</body>
+</html>

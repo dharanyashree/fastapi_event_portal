@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Events</title>
+</head>
+<body>
+
+<link rel="stylesheet" href="/static/style.css">
+
+<h1>Event Portal</h1>
+
+<form method="post" action="/events">
+    <input name="title" placeholder="Title" required>
+    <input name="description" placeholder="Description" required>
+    <input name="date" type="date" required>
+    <button>Add Event</button>
+</form>
+
+<div id="events"></div>
+
+<a href="/login">Login</a>
+<a href="/register">Register</a>
+<a href="/static/my_events.html">My Events</a>
+
+<script>
+async function load() {
+    const res = await fetch("/events");
+    const data = await res.json();
+
+    const div = document.getElementById("events");
+    div.innerHTML = "";
+
+    data.forEach(e => {
+        div.innerHTML += `
+            <div>
+                <h3>${e.title}</h3>
+                <p>${e.description}</p>
+                <small>${e.date}</small>
+            </div>
+        `;
+    });
+}
+
+load();
+</script>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
